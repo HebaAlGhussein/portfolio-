@@ -1,0 +1,237 @@
+/* =============== DASHBOARD LAYOUT =============== */
+
+.dashboard-shell{
+  max-width: 1120px;
+  width: 96%;
+  margin: 24px auto;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 18px;
+}
+
+/* في وضع auth-body الهيدر مش موجود، فنعوّض مساحة */
+body.auth-body .dashboard-shell{
+  margin-top: 0;
+}
+
+/* =============== SIDEBAR =============== */
+
+.dash-sidebar{
+  background: var(--card);
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dash-user{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(148,163,184,0.45);
+}
+
+.dash-avatar{
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: rgba(38,64,105,0.08);
+  color: var(--primary-color);
+  font-weight: 800;
+  font-size: 20px;
+}
+body.dark .dash-avatar{
+  background: rgba(2,6,23,0.55);
+  color: var(--text-color);
+}
+.dash-avatar img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dash-user-info h2{
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--primary-color);
+}
+body.dark .dash-user-info h2{ color: var(--text-color); }
+
+.dash-user-info p{
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.dash-nav{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.dash-nav a{
+  display: block;
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-color);
+  background: rgba(148,163,184,0.06);
+  border: 1px solid rgba(148,163,184,0.25);
+  transition: var(--transition);
+  text-align: center;
+}
+body.dark .dash-nav a{
+  color: var(--text-color);
+  background: rgba(2,6,23,0.45);
+  border-color: rgba(148,163,184,0.40);
+}
+.dash-nav a:hover{
+  transform: translateY(-1px);
+  border-color: rgba(225,200,134,0.65);
+}
+
+/* =============== MAIN =============== */
+
+.dash-main{
+  background: var(--card);
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  padding: 18px 16px 22px;
+}
+
+.dash-header h1{
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--primary-color);
+}
+body.dark .dash-header h1{ color: var(--text-color); }
+
+.dash-header p{
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+/* =============== ALERTS =============== */
+
+.dash-alert{
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dash-alert-error{
+  background: rgba(248,113,113,0.10);
+  border: 1px solid rgba(239,68,68,0.35);
+  color: #991b1b;
+}
+body.dark .dash-alert-error{
+  background: rgba(248,113,113,0.10);
+  color: #fecaca;
+}
+
+.dash-alert-error ul{
+  margin-left: 18px;
+}
+.dash-alert-error li{
+  list-style: disc;
+}
+
+/* =============== FORM =============== */
+
+.dash-form{
+  margin-top: 4px;
+}
+
+.dash-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.dash-field label{
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--primary-color);
+}
+body.dark .dash-field label{
+  color: var(--text-color);
+}
+
+.dash-field input,
+.dash-field textarea{
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(148,163,184,0.55);
+  background: rgba(255,255,255,0.80);
+  padding: 10px 11px;
+  font-size: 14px;
+  color: var(--text-color);
+  outline: none;
+  transition: var(--transition);
+}
+body.dark .dash-field input,
+body.dark .dash-field textarea{
+  background: rgba(2,6,23,0.45);
+  border-color: rgba(148,163,184,0.40);
+}
+
+.dash-field textarea{
+  min-height: 120px;
+  resize: vertical;
+}
+
+.dash-field input:focus,
+.dash-field textarea:focus{
+  border-color: rgba(225,200,134,0.95);
+  box-shadow: 0 0 0 3px rgba(225,200,134,0.16);
+}
+
+.dash-span-2{
+  grid-column: span 2;
+}
+
+/* نستخدم نفس btn الموجودة في style.css، فقط نضبط المارجن */
+.dash-form .btn-full{
+  margin-top: 16px;
+}
+
+/* =============== RESPONSIVE =============== */
+
+@media (max-width: 900px){
+  .dashboard-shell{
+    grid-template-columns: 1fr;
+  }
+
+  .dash-sidebar{
+    order: 2;
+  }
+
+  .dash-main{
+    order: 1;
+  }
+}
+
+@media (max-width: 640px){
+  .dash-grid{
+    grid-template-columns: 1fr;
+  }
+  .dash-span-2{
+    grid-column: span 1;
+  }
+}
